@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  FLIXW_TEST_VERSION: "0.79.0"
+  FLIXW_TEST_VERSION: "0.81.0"
 
 jobs:
   lint:
