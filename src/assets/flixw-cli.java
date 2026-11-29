@@ -1061,6 +1061,7 @@ final class flixwcli {
         if (SPECS.contains(exact)) return exact;
         if (version.equals("0.76.1")) return "flix-0.76.0.picocli";
         if (version.equals("0.78.0")) return "flix-0.77.0.picocli";
+        if (version.equals("0.81.0")) return "flix-0.80.0.picocli";
         if (version.startsWith("0.73.") || version.startsWith("0.74.") || version.equals("0.75.0") || version.equals("0.75.1"))
             return "flix-0.73.0.picocli";
         if (version.startsWith("0.68.") || version.startsWith("0.69.") || version.startsWith("0.70.") || version.startsWith("0.71.") || version.startsWith("0.72."))

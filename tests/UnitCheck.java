@@ -703,6 +703,28 @@ public final class UnitCheck {
                 eq("specs: 0.80.0 removes " + flag, "true", String.valueOf(spec080.get().findOption(flag) == null));
             }
         }
+        // 0.81.0's stock --help differs from 0.80.0 only in the version header.
+        // Without the alias, help silently becomes the full raw screen and completion
+        // loses the compiler options even though the upstream CLI has not changed.
+        eq("specs: 0.81.0 reuses the verified 0.80.0 spec", "flix-0.80.0.picocli",
+           flixwcli.specFileForVersion("0.81.0"));
+        var spec081 = flixwcli.loadSpec("0.81.0");
+        eq("specs: 0.81.0 is served", "true", String.valueOf(spec081.isPresent()));
+        if (spec081.isPresent()) {
+            var ctx081 = new flixwcli.Ctx();
+            ctx081.kv.put("upstream", "true");
+            ctx081.kv.put("compilerVersion", "0.81.0");
+            ctx081.kv.put("compilerVerbs", "check");
+            ctx081.sections.put("owners", java.util.Collections.singletonList(new String[]{"check", "compiler"}));
+            var tree081 = flixwcli.tree(ctx081, "./flixw");
+            var check081 = tree081.subcommands().get("check").getCommandSpec();
+            eq("specs: 0.81.0 help keeps the check synopsis", "1",
+               String.valueOf(check081.positionalParameters().size()));
+            eq("specs: 0.81.0 completion keeps check's value-taking Xsve", "1",
+               check081.findOption("--Xsve").arity().toString());
+            eq("specs: 0.81.0 completion keeps root Xsve", "true",
+               String.valueOf(tree081.findOption("--Xsve") != null));
+        }
         // BUILTIN_VERBS is what completion offers when no compiler's help could be read, so it
         // must name every command of the newest curated release -- the spec is the one place
         // that already had to be updated by hand when upstream moved.

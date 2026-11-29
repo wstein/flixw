@@ -899,6 +899,10 @@ but this project's task names are not: `.flixw/tasks.toml` is edited far more of
 compiler is pinned, so a script that baked them in would go stale without saying so. `./flixw
 help` reads the file as it is and lists them; `./flixw task` prints the current names.
 
+Flix 0.81.0 uses the curated 0.80.0 command model: the stock compiler help changes
+only its version header between these releases. Per-command help and completion retain
+the 0.80.0 options and arguments, including the value-taking `--Xsve` option.
+
 **An absent curated spec is not a broken one.** No spec for the pinned version, or no
 `flixw-specs.jar`, is the ordinary case: the script is built from the compiler's own `--help`
 and nothing is said. A spec that is *there* but cannot be parsed, or whose options collide with
